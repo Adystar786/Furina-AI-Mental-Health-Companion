@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script
+        async
+        crossorigin="anonymous"
+        data-clerk-publishable-key="pk_live_Y2xlcmsuZnVyaW5hY29tcGFuaW9uLnNpdGUk"
+        src="https://clerk.furinacompanion.site/npm/@clerk/clerk-js@5/dist/clerk.browser.js"
+        type="text/javascript">
+    </script>
+    <script src="static/script.js"></script>
+    <title>Breathing Exercise</title>
+    <style>
+        body {
+            text-align: center;
+            color: white;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+        /*.navbar {
+            position: absolute;
+            right: 0;
+            top: 9px;
+            display: flex;
+            background: none;
+            padding: 10px 0;
+            margin-right: 20px;
+        }
+        .navbar a {
+            color: rgb(253, 253, 253);
+            text-decoration: none;
+            font-size: 20px;
+            margin-left: 20px;
+            padding: 10px 15px;
+            transition: color 0.3s;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        .navbar a:hover {
+            color: #e49c4b;
+        }*/
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .countdown-timer {
+            font-size: 20px;
+            color: white;
+            /*text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);*/
+        }
+        .breathing-circle {
+            width: 300px;
+            height: 300px;
+            position: relative;
+            margin: 30px auto;
+            transform: scale(0.8);
+            transition: transform 5s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .breathing-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            animation: breathe 10s infinite ease-in-out;
+            animation-play-state: paused;
+        }
+        @keyframes breathe {
+            0%, 100% { transform: scale(0.8); font-size: 24px; }
+            50% { transform: scale(1.2); font-size: 32px; }
+        }
+        .controls {
+            margin-top: 20px;
+        }
+        .be-button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            background: #faf4e3;
+            color: rgb(27, 16, 0);
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .be-button:hover {
+            background: #fef0c8;
+        }
+        .voice-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            max-width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            color: rgb(239, 239, 239);
+            font-size: 14px;
+        }
+
+        .voice-selector-container {
+            display: flex;
+            align-items: center;
+            /* No background or border-radius here */
+        }
+
+        .voice-selector-container select {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            padding: 5px;
+            max-width: 200px;
+        }
+
+        .voice-selector-container select:focus {
+            outline: none;
+            border-color: #e49c4b;
+        }
+
+        .voice-selector-container select option {
+            background-color: #333;
+            color: white;
+        }
+    </style>
+    <link rel="stylesheet" href="static/styles.css">
+    <link rel="stylesheet" href="static/night-mode.css">
+    <script src="static/night-mode.js" defer></script>
+    <script>
+        // Apply night mode preference immediately
+        (function() {
+            const isDarkMode = localStorage.getItem('nightMode') === 'true';
+            if (isDarkMode) {
+                document.documentElement.classList.add('preload-night-mode');
+            }
+        })();
+    </script>
+</head>
+<body>
+    <div class="navbar">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('counselling') }}">Counselling</a>
+        <a href="#">Breathe</a>
+        <a href="{{ url_for('about') }}">About Us</a>
+        <div id="auth-button"></div>
+    </div>
+    <div class="container">
+        <h1>Breathing Exercise</h1>
+        <p>Follow the sphere's movement: Inhale as it expands, exhale as it contracts.</p>
+        <div id="timer" class="countdown-timer"></div>
+        <div class="breathing-circle">
+            <img id="breathingGif" src="static/ce3.gif"/> 
+        </div>
+        <div class="voice-container">
+            <label for="timeSelect">Set Duration: </label>
+            <div class="voice-selector-container">
+                <select id="timeSelect">
+                    <option value="30">30 sec</option>
+                    <option value="60">1 min</option>
+                    <option value="180">3 min</option>
+                    <option value="300">5 min</option>
+                    <option value="600">10 min</option>
+                    <option value="900">15 min</option>
+                </select>
+            </div>
+            <div class="tts-toggle">
+                <button class="be-button" onclick="startBreathing()">⏺</button>
+                <button class="be-button" id="pauseBtn" onclick="pauseBreathing()">⏸</button>
+                <button class="be-button" onclick="resetBreathing()">⏹</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let countdownInterval;
+        let remainingTime = 0;
+        let isPaused = false;
+        let isAnimating = false;
+        const breathingGif = document.getElementById("breathingGif");
+        const pauseButton = document.getElementById("pauseBtn");
+        const timerText = document.getElementById("timer");
+        
+        function startBreathing() {
+            let duration = parseInt(document.getElementById("timeSelect").value);
+            remainingTime = duration;
+            isPaused = false;
+            pauseButton.innerText = "⏸";
+            updateTimer();
+            
+            breathingGif.style.animation = "breathe 10s infinite ease-in-out";
+            breathingGif.style.animationPlayState = "running";
+            isAnimating = true;
+
+            clearInterval(countdownInterval);
+            countdownInterval = setInterval(() => {
+                if (!isPaused && remainingTime > 0) {
+                    remainingTime--;
+                    updateTimer();
+                } else if (remainingTime <= 0) {
+                    clearInterval(countdownInterval);
+                    breathingGif.style.animation = "none";
+                    breathingGif.style.transform = "scale(0.8)";
+                    isAnimating = false;
+                    timerText.innerText = "Done!";
+                }
+            }, 1000);
+        }
+
+        function pauseBreathing() {
+            if (isAnimating) {
+                if (isPaused) {
+                    breathingGif.style.animationPlayState = "running";
+                    pauseButton.innerText = "⏸";
+                } else {
+                    breathingGif.style.animationPlayState = "paused";
+                    pauseButton.innerText = "▶";
+                }
+                isPaused = !isPaused;
+            }
+        }
+
+        function resetBreathing() {
+            clearInterval(countdownInterval);
+            timerText.innerText = "";
+            remainingTime = 0;
+            breathingGif.style.animation = "none";
+            breathingGif.offsetHeight;
+            breathingGif.style.transform = "scale(0.8)";
+            isAnimating = false;
+            pauseButton.innerText = "⏸";
+        }
+
+        function updateTimer() {
+           const hours = Math.floor(remainingTime / 3600);
+            const minutes = Math.floor((remainingTime % 3600) / 60);
+            const seconds = remainingTime % 60;
+
+            const hStr = String(hours).padStart(2, '0');
+            const mStr = String(minutes).padStart(2, '0');
+            const sStr = String(seconds).padStart(2, '0');
+
+            timerText.innerText = `${hStr}:${mStr}:${sStr}`;
+        }
+    </script>
+    <script src="static/music-player.js"></script>
+</body>
+</html>

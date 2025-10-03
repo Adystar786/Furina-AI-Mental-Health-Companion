@@ -1,0 +1,661 @@
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+    background-image: url("background3.jpg"); /* Path to background image */
+    background-size: cover; /* Make the image cover the entire viewport */
+    background-position: center; /* Center the image */
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* Keep it fixed when scrolling */
+    /*backdrop-filter: blur(0px); Adjust the blur strength */
+}
+
+/* Title Styling */
+h1 {
+    top: 7px;
+    position: absolute;
+    left: 0;
+    margin-left: 25px;
+    color: rgb(243, 212, 252);
+}
+
+/* Navigation Bar */
+.navbar {
+    position: absolute;
+    right: 0;
+    top: 9px;
+    display: flex;
+    background: none;
+    padding: 10px 0;
+    margin-right: 20px;
+}
+
+/* Navigation Links */
+.navbar a {
+    color: rgb(253, 253, 253);
+    text-decoration: none;
+    font-size: 20px;
+    margin-left: 20px;
+    padding: 10px 15px;
+    transition: color 0.3s;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3); /* Added text shadow */
+}
+
+.navbar a:hover {
+    color: #e49c4b;
+}
+
+.counselling-description {
+    text-align: center;
+    font-size: 18px;
+    color: #333;
+    max-width: 100%;
+    margin: 140px auto 100px; /* Reduced bottom margin */
+    margin-right: 0px;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background: #fffcf4;
+    backdrop-filter: blur(10px);
+    border-radius: 8px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Chat Container */
+.chat-container {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    height: 400px;
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    margin-top: 120px;
+    margin-left: auto;
+    margin-right: auto;
+
+    /* Translucent Glass Effect */
+    background: rgba(255, 255, 255, 0.1); /* Light white background with transparency */
+    backdrop-filter: blur(10px); /* Blur effect for glass effect */
+    -webkit-backdrop-filter: blur(10px); /* For webkit support */
+    
+    /* Glossy Reflection */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Soft shadow */
+    padding: 15px;
+
+    /*To make the transition smooth when resizing or changing themes, add: */
+    transition: all 0.3s ease-in-out;
+}
+
+/* Chat Messages */
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    padding: 15px 25px;
+}
+
+.chat-messages::-webkit-scrollbar {
+    display: none;
+}
+
+/* Message Styling */
+.message {
+    margin-bottom: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    max-width: 80%;
+    position: relative;
+}
+
+/* User Message */
+.user-message {
+    background-color: #fffcf4;
+    margin-left: auto;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2); /* Added drop shadow */
+}
+
+/* Bot Message */
+.bot-message {
+    background-color: #f9e6fc;
+    margin-right: auto;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2); /* Added drop shadow */
+}
+
+/* Speech Button */
+.speech-button {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    background-color: transparent;
+    border: none;
+    color: #665;
+    cursor: pointer;
+    padding: 2px;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+.speech-button:hover {
+    opacity: 1;
+}
+
+/* Updated Input Area */
+.input-area {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid rgba(221, 221, 221, 0.3);
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 0 0 8px 8px;
+}
+
+/* Modernized User Input */
+#user-input {
+    flex: 1;
+    padding: 14px 20px;
+    border: 1px solid rgba(221, 221, 221, 0.4);
+    border-radius: 35px;
+    outline: none;
+    font-size: 15px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(5px);
+    color: #fff;
+    transition: all 0.3s ease;
+    resize: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#user-input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+#user-input:focus {
+    border-color: #e49c4b;
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 4px 12px rgba(228, 156, 75, 0.2);
+}
+
+/* Button Styling */
+button {
+    padding: 10px 15px;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Soft shadow */
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease-in-out;
+    border: 1px solid #ddd;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    margin-left: 10px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: rgba(181, 181, 181, 0.3);
+}
+
+.input-area button {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-left: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    border: none;
+    outline: none;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    color: white;
+    padding: 0;
+}
+
+.input-area button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.3);
+}
+
+.input-area button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Microphone Button */
+#mic-button {
+    background: linear-gradient(135deg, #75b8ee, #6a9ed8);
+}
+#mic-button:hover {
+    background: linear-gradient(135deg, #8ec5f5, #7baee8);
+}
+#mic-button.recording {
+    background: linear-gradient(135deg, #f05353, #d64545);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(240, 83, 83, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(240, 83, 83, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(240, 83, 83, 0); }
+}
+
+/* Send Button Specific */
+#send-button {
+    background: linear-gradient(135deg, #4CAF50, #3d8b40);
+    font-weight: bold;
+}
+#send-button:hover {
+    background: linear-gradient(135deg, #5dbd61, #4da04f);
+}
+
+/* Speech Button Modernized */
+.speech-button {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    background-color: transparent;
+    border: none;
+    color: #665;
+    cursor: pointer;
+    padding: 2px;
+    font-size: 14px;
+    opacity: 0.7;
+    transition: all 0.3s ease;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.speech-button:hover {
+    opacity: 1;
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* TTS Toggle */
+#tts-toggle {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: rgb(239, 239, 239);
+    margin-left: auto;
+    margin-right: auto;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 8px 15px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+    max-width: 200px;
+    justify-content: center;
+}
+#tts-toggle input[type="checkbox"] {
+    accent-color: #e49c4b;
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+}
+
+/* Status Display */
+.status {
+    text-align: center;
+    color: #667;
+    margin-top: 10px;
+}
+
+.therapist-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Three columns */
+    gap: 40px; /* Increased space between columns */
+    width: 100%;
+    max-width:100%;
+    padding: 0 0px;
+    justify-content: center;
+    margin-top: 90px;
+}
+
+.therapist {
+    width: 95%; /* Reduced width */
+    max-height: 400px;
+    max-width: 400px; /* Smaller block */
+    padding: 15px; /* Reduced padding */
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    background: #fffcf4;
+    backdrop-filter: blur(10px);
+    text-align: center;
+}
+
+.therapist img {
+    width: 100px; /* Slightly smaller image */
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 8px;
+}
+
+/* Responsive: Switch to a single column on smaller screens */
+@media (max-width: 768px) {
+    .therapist-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* About Page Styles */
+.about-header {
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    font-size: 36px;
+    color: rgb(243, 212, 252);
+    font-weight: bold;
+}
+
+.about-container {
+    max-width: 950px;
+    margin: 150px auto 40px;
+    padding: 60px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    color: #fff;
+    position: relative;
+    text-align: center;
+    background: rgba(1, 1, 1, 0.3);
+    backdrop-filter: blur(10px); 
+    -webkit-backdrop-filter: blur(10px); /* For Safari support */
+    transition: all 0.3s ease-in-out;
+}
+
+.about-container h1 {
+    color: rgb(243, 212, 252);
+    font-size: 32px;
+    top: 0px;
+    margin: 0;
+    position: relative;
+    text-align: center;
+}
+
+.about-container p {
+    font-size: 18px;
+    color: #ddd;
+    line-height: 1.4;
+    margin-top: 20px;
+    margin-bottom: 15px;
+}
+
+/* Center only the Contact Us section */
+.contact-section {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-container a {
+    color: #e49c4b;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.about-container a:hover {
+    color: #ffcc80;
+}
+
+.about-container h2 {
+    margin-top: 20px;
+    color: #f9e6fc;
+    text-align: center;
+}
+
+.about-container img {
+    vertical-align: middle;
+    margin-left: 5px;
+}
+
+/* Form Styling */
+form {
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.3); /* Slightly more opaque */
+    padding: 25px;
+    border-radius: 12px;
+    backdrop-filter: blur(15px); /* Increased blur effect */
+    max-width: 420px;
+    margin: 90px auto; /* Adds space above */
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease-in-out; /* Smooth transition */
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #bbb;
+    border-radius: 8px;
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.8);
+    outline: none;
+    transition: border 0.2s ease-in-out;
+}
+input:focus {
+    border: 1px solid #007BFF; /* Blue border on focus */
+    box-shadow: 0px 0px 8px rgba(0, 123, 255, 0.3);
+}
+.register-btn {
+    padding: 10px 16px; /* Smaller button */
+    background-color: #6b5aff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    margin: 15px auto; /* Center the button */
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background 0.3s ease, transform 0.2s ease-in-out;
+    display: block; /* Ensures centering */
+}
+.register-btn:hover {
+    background-color: #e49c4b;
+    transform: scale(1.05);
+}
+
+.safety-alert {
+    position: fixed;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -20%);
+    width: 90%;
+    max-width: 685px;
+    background-color: #fff0f0;
+    border-left: 7px solid #ff4d4d;
+    padding: 20px;
+    border-radius: 8px;
+    z-index: 10000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    box-sizing: border-box;
+    z-index: 10001;
+}
+.emergency-button {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+.emergency-button:hover {
+    background-color: #e60000;
+}
+.user-safety-concern {
+    border: 2px solid #ff4d4d !important;
+    background-color: #fff0f0 !important;
+    color: #1e1e1e !important;
+}
+#emergency-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.7); /* semi-transparent black */
+    z-index: 10000;
+    display: none;
+}
+
+/* Music Navigation Button */
+.nav-music-btn {
+    color: rgb(253, 253, 253) !important;
+    text-decoration: none;
+    font-size: 20px;
+    margin-left: 20px;
+    padding: 10px 15px;
+    transition: color 0.3s;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+    background: none;
+    cursor: pointer;
+    border: none;
+}
+
+.nav-music-btn:hover {
+    color: #e49c4b !important;
+}
+
+/* Music Dropdown Panel */
+.music-dropdown-panel {
+    position: absolute;
+    min-width: 250px;
+    max-height: 300px;
+    overflow-y: auto;
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 8px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1000;
+    display: none;
+}
+
+/* Song Items in Dropdown */
+.dropdown-content {
+    width: 100%;
+}
+
+.song-item {
+    color: white;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.song-item:last-child {
+    border-bottom: none;
+}
+
+.song-item:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.song-title {
+    flex: 1;
+}
+
+.play-btn {
+    background: none !important;
+    border: none !important;
+    color: white !important;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 5px 10px;
+    margin: 0;
+    box-shadow: none !important;
+    width: auto !important;
+    height: auto !important;
+    border-radius: 0 !important;
+    display: inline !important;
+}
+
+.play-btn:hover {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: #e49c4b !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Currently playing indicator */
+.now-playing {
+    background-color: rgba(145, 202, 236, 0.3);
+}
+
+/* Remove the original music dropdown if present */
+.music-dropdown, .music-btn {
+    display: none !important;
+}
+
+/* Hide audio controls */
+.audio-controls {
+    display: none !important;
+}
+/* Voice Settings Container */
+.voice-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 15px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 8px 15px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+    max-width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    color: rgb(239, 239, 239);
+    font-size: 14px;
+}
+
+.auto-speak-container, .voice-selector-container {
+    display: flex;
+    align-items: center;
+    /* No background or border-radius here */
+}
+
+.auto-speak-container input[type="checkbox"] {
+    accent-color: #e49c4b;
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+}
+
+.voice-selector-container select {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    padding: 5px;
+    max-width: 200px;
+}
+
+.voice-selector-container select:focus {
+    outline: none;
+    border-color: #e49c4b;
+}
+
+.voice-selector-container select option {
+    background-color: #333;
+    color: white;
+}
+
+/* Remove old TTS toggle styles */
+#tts-toggle {
+    display: none !important;
+}
